@@ -1,0 +1,6 @@
+{
+  "name": "План vs Факт (Відключення світла)",
+  "render_readme": true,
+  "homeassistant": "2024.6.0",
+  "country": ["UA"]
+}
