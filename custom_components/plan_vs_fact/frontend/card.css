@@ -48,7 +48,7 @@
 .pvf-k-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
 .pvf-k-sub { font-size: 10px; color: var(--secondary-text-color); margin-top: 2px; }
 
-.pvf-sec { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--divider-color); }
+.pvf-sec { margin-bottom: 14px; padding-top: 8px; padding-bottom: 12px; border-top: 1px solid var(--divider-color);  border-bottom: 1px solid var(--divider-color);}
 .pvf-sec-title { font-size: 12px; font-weight: 600; color: var(--secondary-text-color); margin-bottom: 6px; }
 .pvf-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .pvf-pill { padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 500; background: rgba(244,67,54,0.16); color: #f44336; }
