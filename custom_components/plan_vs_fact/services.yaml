@@ -1,0 +1,22 @@
+update_settings:
+  name: Оновити налаштування
+  description: Оновлює регіон, чергу або сенсор наявності світла для картки План vs Факт.
+  fields:
+    entity_id:
+      name: Сенсор графіка
+      required: true
+      selector:
+        entity:
+          domain: sensor
+    region:
+      name: Регіон
+      selector:
+        text:
+    group:
+      name: Черга
+      selector:
+        text:
+    power_sensor:
+      name: Сенсор наявності світла
+      selector:
+        entity:

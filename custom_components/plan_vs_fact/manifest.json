@@ -1,0 +1,12 @@
+{
+  "domain": "plan_vs_fact",
+  "name": "План vs Факт (Відключення світла)",
+  "codeowners": ["@hyzghakus"],
+  "config_flow": true,
+  "dependencies": ["http", "frontend"],
+  "documentation": "https://github.com",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com",
+  "requirements": ["Pillow"],
+  "version": "1.0.0"
+}

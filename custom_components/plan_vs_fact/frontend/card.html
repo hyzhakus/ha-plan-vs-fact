@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="/plan_vs_fact_static/card.css?v=15">
+<ha-card class="pvf-card">
+  <div class="pvf-head">
+    <div class="pvf-title" id="title"></div>
+    <div class="pvf-top-row">
+      <div class="pvf-sub" id="subtitle"></div>
+      <div class="pvf-leg">
+        <span class="pvf-leg-grp"><b>Факт:</b> <i class="pvf-dot" style="background:#4caf50"></i>Є <i class="pvf-dot" style="background:#f44336"></i>Немає</span>
+        <span class="pvf-leg-grp"><b>План:</b> <i class="pvf-dot" style="background:#eab308"></i>Є <i class="pvf-dot" style="background:#64748b"></i>Немає <i class="pvf-dot" style="background:#f97316"></i>Можливо</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pvf-banner" id="banner">
+    <div class="pvf-banner-main">
+      <div class="pvf-b-title" id="banner-title"></div>
+      <div class="pvf-b-sub" id="banner-sub"></div>
+    </div>
+    <div class="pvf-banner-right">
+      <div class="pvf-b-lbl">Відключення за планом:</div>
+      <div class="pvf-pills" id="today-pills"></div>
+    </div>
+  </div>
+
+  <div class="pvf-alert" id="alert-box" style="display:none"></div>
+
+  <div class="pvf-hours" id="hours"></div>
+  <div class="pvf-ticks" id="ticks"></div>
+  <div class="pvf-row"><div class="pvf-lbl">Факт</div><div class="pvf-bar" id="fact-bar"></div></div>
+  <div class="pvf-row"><div class="pvf-lbl">План</div><div class="pvf-bar" id="plan-bar"></div></div>
+
+  <div class="pvf-kpi">
+    <div class="pvf-box">
+      <div class="pvf-k-lbl">План зі світлом</div>
+      <div class="pvf-k-val" id="plan-on"></div>
+    </div>
+    <div class="pvf-box">
+      <div class="pvf-k-lbl">Факт зі світлом</div>
+      <div class="pvf-k-val" id="fact-on"></div>
+    </div>
+    <div class="pvf-box">
+      <div class="pvf-k-lbl">Збіг графіка</div>
+      <div class="pvf-k-val" id="accuracy"></div>
+    </div>
+  </div>
+
+
+  <div class="pvf-sec" id="tomorrow-sec" style="display:none">
+    <div class="pvf-sec-title" id="tomorrow-title"></div>
+    <div class="pvf-bar" id="tomorrow-bar"></div>
+    <div class="pvf-pills" id="tomorrow-pills"></div>
+  </div>
+
+  <div class="pvf-sec" id="history-sec" style="display:none">
+    <div class="pvf-hist-toggle" id="history-toggle" title="Натисніть, щоб згорнути або розгорнути">
+      <span>Історія за останні 7 днів</span>
+      <span class="pvf-hist-arrow" id="history-arrow">▼</span>
+    </div>
+    <div id="history-list"></div>
+  </div>
+
+
+</ha-card>
