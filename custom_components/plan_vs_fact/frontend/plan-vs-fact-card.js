@@ -1,5 +1,5 @@
 import { buildStubConfig } from "./card-editor.js?v=7";
-import { renderCard } from "./card-renderer.js?v=10";
+import { renderCard } from "./card-renderer.js?v=11";
 
 class PlanVsFactCard extends HTMLElement {
   setConfig(config) {

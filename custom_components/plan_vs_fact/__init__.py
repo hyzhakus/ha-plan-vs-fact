@@ -61,7 +61,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await hass.http.async_register_static_paths([
             StaticPathConfig(STATIC_URL, frontend_path, cache_headers=False)
         ])
-        add_extra_js_url(hass, f"{STATIC_URL}/plan-vs-fact-card.js?v=30")
+        add_extra_js_url(hass, f"{STATIC_URL}/plan-vs-fact-card.js?v=31")
         hass.data[DOMAIN]["frontend_registered"] = True
 
     coordinator = PlanVsFactCoordinator(hass, entry)

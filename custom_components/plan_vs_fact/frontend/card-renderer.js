@@ -12,24 +12,25 @@ export function renderCard(root, config, stateObj) {
 }
 
 function renderHeaderAndBanner(root, config, attrs, today) {
-  const regionName = attrs.region_name || attrs.region || "";
+  const regionName = attrs.region_name || attrs.available_regions?.[attrs.region] || "";
   const groupName = attrs.group_name || attrs.group || "Черга";
   const lastUpd = attrs.last_updated
     ? new Date(attrs.last_updated).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })
     : "";
+
   const prefix = regionName ? `${regionName} · ${groupName}` : groupName;
   root.querySelector("#title").textContent = config.title || prefix;
   root.querySelector("#subtitle").textContent = `${prefix}${lastUpd ? ` · Оновлено о ${lastUpd}` : ""}`;
 
-  const now = new Date();
-  const currIdx = now.getHours() * 2 + (now.getMinutes() >= 30 ? 1 : 0);
-  const curr = today[currIdx] || {};
-  const valid = curr.fact && !["future", "unknown"].includes(curr.fact);
-  const isOn = (valid ? curr.fact : curr.plan) === "on";
+  // Визначаємо реальний стан світла по останньому активному відрізку шкали Факту
+  const segs = attrs.fact_segments || [];
+  const activeSeg = [...segs].reverse().find((s) => s.state === "on" || s.state === "off");
+  const isOn = activeSeg ? activeSeg.state === "on" : false;
 
-  root.querySelector("#banner").className = `pvf-banner ${isOn ? "on" : "off"}`;
+  const banner = root.querySelector("#banner");
+  banner.className = `pvf-banner ${isOn ? "on" : "off"}`;
   root.querySelector("#banner-title").textContent = isOn ? "⚡ Зараз світло є" : "🔌 Зараз світла немає";
-  root.querySelector("#banner-sub").textContent = getNextChangeText(today, currIdx, curr.plan, isOn, now.getMinutes());
+  root.querySelector("#banner-sub").textContent = getNextChangeText(today, isOn);
 }
 
 function renderTimelines(root, attrs, today) {
